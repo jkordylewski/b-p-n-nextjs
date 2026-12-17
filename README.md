@@ -16,7 +16,8 @@ through a plugin system.
 - **Blog:** Markdown posts with front matter in `_posts/`. They're loaded with
   `raw-loader`, parsed with `gray-matter`, rendered with `marked`, and given a page each at
   `pages/posts/[slug].js`.
-- **Projects, tools, links and places:** JSON files in `data/`, listed on the home page.
+- **Projects, tools, links and places:** JSON data in `data/`, carried over from the Gatsby
+  version but not yet shown on any page.
 - **Site settings:** the title and description are kept in `config.yml`.
 - **Layout:** a shared header and footer styled with CSS Modules.
 
