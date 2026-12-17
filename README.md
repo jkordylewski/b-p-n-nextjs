@@ -1,38 +1,46 @@
-# Next + Netlify Starter
+# bits + pixels (Next.js)
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/ed50f56e-4fc2-4c98-8b66-1e5074c6f3d3/deploy-status)](https://app.netlify.com/sites/next-starter/deploys)
+**bits + pixels** is a site I started in 2020 to collect my creative-coding experiments and
+write about generative and digital work by other artists and toolmakers.
 
-This is a [Next.js](https://nextjs.org/) v10.0.1 project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) and set up to be instantly deployed to [Netlify](https://url.netlify.com/Bk4UicocL)!
+This repo is the Next.js version, built alongside a Gatsby version
+([b-n-p-gatsby](https://github.com/jkordylewski/b-n-p-gatsby)) to compare the two frameworks
+for a small content-driven site. Here the Markdown handling is done by hand rather than
+through a plugin system.
 
-This project is a very minimal starter that includes 2 sample components, a global stylesheet, a `netlify.toml` for deployment, and a `jsconfig.json` for setting up absolute imports and aliases.
+> **Status:** prototype. Routing, the Markdown blog and the static export to Netlify work,
+> but the project entries and most blog post bodies are still placeholder text.
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/cassidoo/next-netlify-starter&utm_source=github&utm_medium=nextstarter-cs&utm_campaign=devex)
+## What's here
 
-(If you click this button, it will create a new repo for you that looks exactly like this one, and sets that repo up immediately for deployment on Netlify)
+- **Blog:** Markdown posts with front matter in `_posts/`. They're loaded with
+  `raw-loader`, parsed with `gray-matter`, rendered with `marked`, and given a page each at
+  `pages/posts/[slug].js`.
+- **Projects, tools, links and places:** JSON files in `data/`, listed on the home page.
+- **Site settings:** the title and description are kept in `config.yml`.
+- **Layout:** a shared header and footer styled with CSS Modules.
 
-## Getting Started
+## How it's built
 
-First, run the development server:
+- [Next.js](https://nextjs.org/) 10 and React 17, using the pages router
+- Fully static: `next build` followed by `next export`
+- Deployed to [Netlify](https://www.netlify.com/); the build settings are in `netlify.toml`
 
-```bash
-npm run dev
-# or
-yarn dev
+```
+_posts/       Markdown blog posts
+components/   Header, Footer, CSS Modules
+data/         projects.json, tools.json, links.json, places.json
+pages/        index, blog, posts/[slug]
+public/       images and static assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running it locally
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+This project dates from 2020 and uses Next.js 10, so it needs an older Node version
+(Node 14 is the safest choice).
 
-### Installation options
-
-**Option one:** One-click deploy
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/cassidoo/next-netlify-starter&utm_source=github&utm_medium=nextstarter-cs&utm_campaign=devex)
-
-**Option two:** Manual clone
-
-1. Clone this repo: `git clone https://github.com/cassidoo/next-netlify-starter.git`
-2. Navigate to the directory and run `npm run dev`
-3. Make your changes
-4. Connect to [Netlify](https://url.netlify.com/Bk4UicocL) manually (the `netlify.toml` file is the one you'll need to make sure stays intact to make sure the export is done and pointed to the right stuff)
+```bash
+npm install
+npm run dev                         # http://localhost:3000
+npm run build && npm run export     # static site in out/
+```
